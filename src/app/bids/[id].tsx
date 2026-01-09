@@ -8,7 +8,7 @@ import {
   useAcceptProposalMutation,
 } from '@/store/api/bidApi';
 import { Loading, Card, Button, Badge } from '@/components/ui';
-import { formatCurrency, formatDateTime, getBidStatusColor } from '@/utils';
+import { formatCurrency, formatDateTime, getBidStatusVariant } from '@/utils';
 
 export default function BidDetailsScreen() {
   const router = useRouter();
@@ -51,7 +51,7 @@ export default function BidDetailsScreen() {
           text: 'Accept',
           onPress: async () => {
             try {
-              await acceptProposal({ bidRequestId: id as string, proposalId }).unwrap();
+              await acceptProposal(proposalId).unwrap();
               Alert.alert('Success', 'Proposal accepted! Redirecting to payment...');
               router.push('/orders');
             } catch (error) {
@@ -75,7 +75,7 @@ export default function BidDetailsScreen() {
     );
   }
 
-  const canCancel = bidRequest.status === 'PENDING' || bidRequest.status === 'OPEN';
+  const canCancel = bidRequest.status === 'OPEN';
   const hasProposals = bidRequest.proposals && bidRequest.proposals.length > 0;
 
   return (
@@ -91,7 +91,7 @@ export default function BidDetailsScreen() {
             <Text className="text-2xl font-bold text-gray-900">{bidRequest.eventName}</Text>
             <Badge
               label={bidRequest.status}
-              variant={getBidStatusColor(bidRequest.status)}
+              variant={getBidStatusVariant(bidRequest.status)}
             />
           </View>
 
@@ -244,7 +244,7 @@ export default function BidDetailsScreen() {
                               {formatCurrency(proposal.taxes)}
                             </Text>
                           </View>
-                          {proposal.discount > 0 && (
+                          {(proposal.discount ?? 0) > 0 && (
                             <View className="flex-row justify-between">
                               <Text className="text-sm text-green-600">Discount</Text>
                               <Text className="text-sm text-green-600">

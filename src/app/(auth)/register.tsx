@@ -4,6 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { Button, Input } from '@/components/ui';
 import { useRegisterMutation, useSendOTPMutation } from '@/store/api/authApi';
 import { registerSchema, type RegisterFormData } from '@/schemas/authSchemas';
@@ -65,33 +67,42 @@ export default function RegisterScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        className="flex-1"
-      >
-        <ScrollView
+    <View className="flex-1 bg-gray-50">
+      <LinearGradient
+        colors={['#10B981', '#34D399']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        className="absolute top-0 left-0 right-0 h-64"
+      />
+      
+      <SafeAreaView edges={['top', 'bottom']} className="flex-1">
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           className="flex-1"
-          contentContainerStyle={{ paddingBottom: 40 }}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
         >
-          <View className="px-6 pt-8">
+          <ScrollView
+            className="flex-1"
+            contentContainerStyle={{ paddingBottom: 40 }}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
             {/* Header */}
-            <TouchableOpacity
-              onPress={() => router.back()}
-              className="mb-6"
-            >
-              <Text className="text-2xl">←</Text>
-            </TouchableOpacity>
+            <View className="px-6 pt-6 pb-4">
+              <TouchableOpacity
+                onPress={() => router.back()}
+                className="bg-white/20 backdrop-blur-md w-12 h-12 rounded-2xl items-center justify-center mb-6"
+              >
+                <Ionicons name="arrow-back" size={24} color="white" />
+              </TouchableOpacity>
 
-            <View className="mb-8">
-              <Text className="text-3xl font-bold text-gray-900 mb-2">Create Account</Text>
-              <Text className="text-base text-gray-600">Sign up to get started</Text>
+              <Text className="text-white text-4xl font-bold mb-2">Create Account</Text>
+              <Text className="text-white/90 text-base">Sign up to get started</Text>
             </View>
 
-            {/* Form */}
-            <View>
+            {/* Form Container */}
+            <View className="flex-1 bg-gray-50 rounded-t-3xl px-6 pt-8 shadow-2xl">
+              {/* Form */}
+              <View>
               <View className="flex-row gap-3">
                 <Controller
                   control={control}
@@ -143,7 +154,7 @@ export default function RegisterScreen() {
                     error={errors.email?.message}
                     keyboardType="email-address"
                     autoCapitalize="none"
-                    leftIcon={<Text className="text-xl">📧</Text>}
+                    leftIcon={<Ionicons name="mail-outline" size={20} color="#9CA3AF" />}
                   />
                 )}
               />
@@ -161,7 +172,7 @@ export default function RegisterScreen() {
                     error={errors.phone?.message}
                     keyboardType="phone-pad"
                     maxLength={10}
-                    leftIcon={<Text className="text-xl">📱</Text>}
+                    leftIcon={<Ionicons name="call-outline" size={20} color="#9CA3AF" />}
                   />
                 )}
               />
@@ -178,10 +189,14 @@ export default function RegisterScreen() {
                     onBlur={onBlur}
                     error={errors.password?.message}
                     secureTextEntry={!showPassword}
-                    leftIcon={<Text className="text-xl">🔒</Text>}
+                    leftIcon={<Ionicons name="lock-closed-outline" size={20} color="#9CA3AF" />}
                     rightIcon={
                       <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-                        <Text className="text-xl">{showPassword ? '👁️' : '👁️‍🗨️'}</Text>
+                        <Ionicons 
+                          name={showPassword ? 'eye-outline' : 'eye-off-outline'} 
+                          size={20} 
+                          color="#9CA3AF" 
+                        />
                       </TouchableOpacity>
                     }
                   />
@@ -200,10 +215,14 @@ export default function RegisterScreen() {
                     onBlur={onBlur}
                     error={errors.confirmPassword?.message}
                     secureTextEntry={!showConfirmPassword}
-                    leftIcon={<Text className="text-xl">🔒</Text>}
+                    leftIcon={<Ionicons name="lock-closed-outline" size={20} color="#9CA3AF" />}
                     rightIcon={
                       <TouchableOpacity onPress={() => setShowConfirmPassword(!showConfirmPassword)}>
-                        <Text className="text-xl">{showConfirmPassword ? '👁️' : '👁️‍🗨️'}</Text>
+                        <Ionicons 
+                          name={showConfirmPassword ? 'eye-outline' : 'eye-off-outline'} 
+                          size={20} 
+                          color="#9CA3AF" 
+                        />
                       </TouchableOpacity>
                     }
                   />
@@ -222,7 +241,7 @@ export default function RegisterScreen() {
                     onBlur={onBlur}
                     error={errors.referralCode?.message}
                     autoCapitalize="characters"
-                    leftIcon={<Text className="text-xl">🎁</Text>}
+                    leftIcon={<Ionicons name="gift-outline" size={20} color="#9CA3AF" />}
                   />
                 )}
               />
@@ -237,15 +256,16 @@ export default function RegisterScreen() {
             </View>
 
             {/* Login Link */}
-            <View className="flex-row justify-center items-center mt-6">
+            <View className="flex-row justify-center items-center mt-6 py-4">
               <Text className="text-gray-600">Already have an account? </Text>
-              <TouchableOpacity onPress={() => router.back()}>
-                <Text className="text-primary font-semibold">Login</Text>
+              <TouchableOpacity onPress={() => router.push('/(auth)/login')}>
+                <Text className="text-green-600 font-bold">Sign In</Text>
               </TouchableOpacity>
             </View>
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </View>
   );
 }

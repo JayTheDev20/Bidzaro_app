@@ -4,6 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { Button, Input, Card } from '@/components/ui';
 import { useGetGroupedCartQuery } from '@/store/api/cartApi';
 import { useCreateBidRequestMutation } from '@/store/api/bidApi';
@@ -80,17 +82,29 @@ export default function CreateBidScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
-      <ScrollView className="flex-1 px-4 py-4">
-        {/* Header */}
-        <TouchableOpacity onPress={() => router.back()} className="mb-4">
-          <Text className="text-2xl">←</Text>
-        </TouchableOpacity>
+    <View className="flex-1 bg-gray-50">
+      <LinearGradient
+        colors={['#8B5CF6', '#A78BFA']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+      >
+        <SafeAreaView edges={['top']}>
+          <View className="px-4 py-4 flex-row items-center">
+            <TouchableOpacity 
+              onPress={() => router.back()} 
+              className="w-10 h-10 rounded-full bg-white/20 items-center justify-center mr-4"
+            >
+              <Ionicons name="arrow-back" size={20} color="white" />
+            </TouchableOpacity>
+            <View className="flex-1">
+              <Text className="text-xl font-bold text-white">Create Bid Request</Text>
+              <Text className="text-white/90 text-sm">Get quotes from multiple vendors</Text>
+            </View>
+          </View>
+        </SafeAreaView>
+      </LinearGradient>
 
-        <Text className="text-2xl font-bold text-gray-900 mb-2">Create Bid Request</Text>
-        <Text className="text-sm text-gray-600 mb-6">
-          Get quotes from multiple vendors for your event
-        </Text>
+      <ScrollView className="flex-1 px-4 py-4" showsVerticalScrollIndicator={false}>
 
         {/* Event Details */}
         <Card variant="outlined" className="mb-4">
@@ -301,14 +315,24 @@ export default function CreateBidScreen() {
           </Card>
         )}
 
-        <Button
-          title="Create Bid Request"
+        <TouchableOpacity 
           onPress={handleSubmit(onSubmit)}
-          isLoading={isLoading}
-          fullWidth
-          className="mb-6"
-        />
+          disabled={isLoading}
+          activeOpacity={0.8}
+          className="overflow-hidden rounded-2xl shadow-lg mb-6"
+        >
+          <LinearGradient
+            colors={['#8B5CF6', '#A78BFA']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            className="py-4 items-center"
+          >
+            <Text className="text-white font-bold text-lg">
+              {isLoading ? 'Creating...' : 'Create Bid Request'}
+            </Text>
+          </LinearGradient>
+        </TouchableOpacity>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }

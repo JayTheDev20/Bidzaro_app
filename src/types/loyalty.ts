@@ -1,10 +1,14 @@
 export interface LoyaltyBalance {
   userId: string;
   points: number;
+  currentPoints?: number;
+  pointValue?: number;
   tier: 'BRONZE' | 'SILVER' | 'GOLD' | 'PLATINUM';
   nextTier?: string;
+  nextTierPoints?: number;
   pointsToNextTier?: number;
   lifetimePoints: number;
+  recentTransactions?: LoyaltyTransaction[];
 }
 
 export interface LoyaltyTransaction {
@@ -28,15 +32,19 @@ export interface LoyaltyCalculation {
 
 export interface ReferralInfo {
   code: string;
+  referralCode?: string;
   referralCount: number;
   totalEarnings: number;
   pendingEarnings: number;
 }
 
 export interface ReferralStats {
+  referralCode?: string;
   totalReferrals: number;
   successfulReferrals: number;
   pendingReferrals: number;
   totalRewards: number;
+  totalEarnings?: number;
+  referrerReward?: number;
   availableRewards: number;
 }

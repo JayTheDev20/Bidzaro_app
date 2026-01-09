@@ -18,10 +18,18 @@ export interface Order {
   };
   items: OrderItem[];
   totalAmount: number;
+  itemTotal?: number;
+  serviceCharges?: number;
+  taxes?: number;
+  discount?: number;
   advanceAmount: number;
   remainingAmount: number;
   status: OrderStatus;
   paymentStatus: PaymentStatus;
+  orderNumber?: string;
+  userName?: string;
+  userEmail?: string;
+  userPhone?: string;
   statusHistory: OrderStatusHistory[];
   createdAt: string;
   updatedAt: string;

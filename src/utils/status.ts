@@ -154,3 +154,49 @@ export function getTimeRemaining(expiresAt: string): {
     formatted: `${hours}h ${minutes}m remaining`,
   };
 }
+
+/**
+ * Get order status color (for backwards compatibility)
+ */
+export function getOrderStatusColor(status: OrderStatus): string {
+  return getOrderStatusConfig(status).color;
+}
+
+/**
+ * Get bid status color (for backwards compatibility)
+ */
+export function getBidStatusColor(status: string): string {
+  return getBidStatusConfig(status).color;
+}
+
+/**
+ * Get bid status variant for Badge component
+ */
+export function getBidStatusVariant(status: string): 'default' | 'success' | 'error' | 'warning' | 'info' {
+  const variantMap: Record<string, 'default' | 'success' | 'error' | 'warning' | 'info'> = {
+    OPEN: 'success',
+    COOLING: 'info',
+    ACCEPTED: 'success',
+    EXPIRED: 'default',
+    CANCELLED: 'error',
+  };
+  
+  return variantMap[status] || 'default';
+}
+
+/**
+ * Get order status variant for Badge component
+ */
+export function getOrderStatusVariant(status: OrderStatus): 'default' | 'success' | 'error' | 'warning' | 'info' {
+  const variantMap: Record<OrderStatus, 'default' | 'success' | 'error' | 'warning' | 'info'> = {
+    PENDING: 'warning',
+    CONFIRMED: 'info',
+    PREPARING: 'info',
+    READY: 'success',
+    OUT_FOR_DELIVERY: 'info',
+    DELIVERED: 'success',
+    CANCELLED: 'error',
+  };
+
+  return variantMap[status] || 'default';
+}

@@ -2,6 +2,7 @@
   "expo": {
     "name": "Bidzaro",
     "slug": "bidzaro-app",
+    "sdkVersion": "54.0.0",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -18,8 +19,10 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.bidzaro.app",
       "infoPlist": {
-        "NSCameraUsageDescription": "This app uses the camera to upload photos.",
-        "NSPhotoLibraryUsageDescription": "This app accesses your photo library to upload images."
+        "NSCameraUsageDescription": "Bidzaro needs camera access to upload photos of your items and update your profile picture.",
+        "NSPhotoLibraryUsageDescription": "Bidzaro needs access to your photo library to upload images for reviews and bids.",
+        "NSLocationWhenInUseUsageDescription": "Bidzaro uses your location to find nearby restaurants and provide accurate delivery estimates.",
+        "NSUserTrackingUsageDescription": "This helps us provide you with personalized recommendations and offers."
       }
     },
     "android": {
@@ -31,7 +34,10 @@
       "permissions": [
         "CAMERA",
         "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE"
+        "WRITE_EXTERNAL_STORAGE",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "POST_NOTIFICATIONS"
       ]
     },
     "web": {
@@ -52,6 +58,12 @@
         "expo-local-authentication",
         {
           "faceIDPermission": "Allow Bidzaro to use Face ID for secure login."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Bidzaro uses your location to find nearby restaurants and provide accurate delivery estimates."
         }
       ]
     ],

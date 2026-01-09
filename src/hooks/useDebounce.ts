@@ -25,19 +25,19 @@ export function useDebouncedCallback<T extends (...args: any[]) => any>(
   callback: T,
   delay: number = 300
 ): T {
-  const [timeoutId, setTimeoutId] = useState<NodeJS.Timeout | null>(null);
+  const [timeoutId, setTimeoutId] = useState<ReturnType<typeof setTimeout> | null>(null);
 
   const debouncedCallback = useCallback(
     (...args: Parameters<T>) => {
       if (timeoutId) {
-        clearTimeout(timeoutId);
+        clearTimeout(timeoutId as ReturnType<typeof setTimeout>);
       }
 
       const newTimeoutId = setTimeout(() => {
         callback(...args);
       }, delay);
 
-      setTimeoutId(newTimeoutId);
+      setTimeoutId(newTimeoutId as ReturnType<typeof setTimeout>);
     },
     [callback, delay, timeoutId]
   ) as T;

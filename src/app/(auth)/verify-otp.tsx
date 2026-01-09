@@ -23,7 +23,7 @@ export default function VerifyOTPScreen() {
   const [register] = useRegisterMutation();
 
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
-  const [timer, setTimer] = useState(APP_CONSTANTS.OTP_RESEND_COOLDOWN_SECONDS);
+  const [timer, setTimer] = useState<number>(APP_CONSTANTS.OTP_RESEND_COOLDOWN_SECONDS);
   const inputRefs = useRef<(TextInput | null)[]>([]);
 
   useEffect(() => {
@@ -149,7 +149,7 @@ export default function VerifyOTPScreen() {
           {otp.map((digit, index) => (
             <TextInput
               key={index}
-              ref={(ref) => (inputRefs.current[index] = ref)}
+              ref={(ref) => { inputRefs.current[index] = ref; }}
               value={digit}
               onChangeText={(value) => handleOtpChange(value, index)}
               onKeyPress={(e) => handleKeyPress(e, index)}

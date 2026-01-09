@@ -25,6 +25,7 @@ export default function PaymentScreen() {
       const paymentOrder = await createPayment({
         orderId: order.id,
         amount: order.totalAmount,
+        type: 'ADVANCE',
         currency: 'INR',
       }).unwrap();
 
@@ -34,7 +35,7 @@ export default function PaymentScreen() {
         image: 'https://your-logo-url.com/logo.png',
         currency: 'INR',
         key: 'YOUR_RAZORPAY_KEY', // Replace with your Razorpay key
-        amount: (order.totalAmount * 100).toString(), // Amount in paise
+        amount: order.totalAmount * 100, // Amount in paise
         name: 'Bidzaro',
         order_id: paymentOrder.razorpayOrderId,
         prefill: {
@@ -50,7 +51,7 @@ export default function PaymentScreen() {
           // Payment successful, verify it
           try {
             await verifyPayment({
-              paymentId: paymentOrder.id,
+              paymentId: paymentOrder.id || paymentOrder.paymentId,
               data: {
                 razorpayPaymentId: data.razorpay_payment_id,
                 razorpayOrderId: data.razorpay_order_id,
@@ -101,26 +102,26 @@ export default function PaymentScreen() {
               <View className="flex-row justify-between">
                 <Text className="text-sm text-gray-600">Item Total</Text>
                 <Text className="text-sm text-gray-900">
-                  {formatCurrency(order.itemTotal)}
+                  {formatCurrency(order.itemTotal || 0)}
                 </Text>
               </View>
               <View className="flex-row justify-between">
                 <Text className="text-sm text-gray-600">Service Charges</Text>
                 <Text className="text-sm text-gray-900">
-                  {formatCurrency(order.serviceCharges)}
+                  {formatCurrency(order.serviceCharges || 0)}
                 </Text>
               </View>
               <View className="flex-row justify-between">
                 <Text className="text-sm text-gray-600">Taxes</Text>
                 <Text className="text-sm text-gray-900">
-                  {formatCurrency(order.taxes)}
+                  {formatCurrency(order.taxes || 0)}
                 </Text>
               </View>
-              {order.discount > 0 && (
+              {(order.discount ?? 0) > 0 && (
                 <View className="flex-row justify-between">
                   <Text className="text-sm text-green-600">Discount</Text>
                   <Text className="text-sm text-green-600">
-                    -{formatCurrency(order.discount)}
+                    -{formatCurrency(order.discount || 0)}
                   </Text>
                 </View>
               )}

@@ -145,11 +145,11 @@ export default function CompareProposalsScreen() {
                       {formatCurrency(proposal.taxes)}
                     </Text>
                   </View>
-                  {proposal.discount > 0 && (
+                  {(proposal.discount ?? 0) > 0 && (
                     <View className="flex-row justify-between mb-2">
                       <Text className="text-sm text-green-600">Discount</Text>
                       <Text className="text-sm text-green-600">
-                        -{formatCurrency(proposal.discount)}
+                        -{formatCurrency(proposal.discount ?? 0)}
                       </Text>
                     </View>
                   )}

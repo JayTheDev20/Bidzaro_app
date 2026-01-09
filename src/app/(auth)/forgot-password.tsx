@@ -4,6 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { Button, Input } from '@/components/ui';
 import { useForgotPasswordMutation } from '@/store/api/authApi';
 import { forgotPasswordSchema, type ForgotPasswordFormData } from '@/schemas/authSchemas';
@@ -44,68 +46,77 @@ export default function ForgotPasswordScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        className="flex-1"
-      >
-        <View className="flex-1 px-6 justify-center">
-          {/* Back Button */}
-          <TouchableOpacity
-            onPress={() => router.back()}
-            className="absolute top-8 left-6"
-          >
-            <Text className="text-2xl">←</Text>
-          </TouchableOpacity>
-
-          {/* Header */}
-          <View className="items-center mb-8">
-            <View className="w-20 h-20 bg-primary/10 rounded-full items-center justify-center mb-4">
-              <Text className="text-4xl">🔑</Text>
-            </View>
-            <Text className="text-2xl font-bold text-gray-900 mb-2">Forgot Password?</Text>
-            <Text className="text-base text-gray-600 text-center">
-              Enter your email and we'll send you a code to reset your password
-            </Text>
-          </View>
-
-          {/* Form */}
-          <View className="mb-6">
-            <Controller
-              control={control}
-              name="email"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <Input
-                  label="Email"
-                  placeholder="Enter your email"
-                  value={value}
-                  onChangeText={onChange}
-                  onBlur={onBlur}
-                  error={errors.email?.message}
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                  leftIcon={<Text className="text-xl">📧</Text>}
-                />
-              )}
-            />
-
-            <Button
-              title="Send Reset Code"
-              onPress={handleSubmit(onSubmit)}
-              isLoading={isLoading}
-              fullWidth
-            />
-          </View>
-
-          {/* Back to Login */}
-          <View className="flex-row justify-center items-center">
-            <Text className="text-gray-600">Remember your password? </Text>
-            <TouchableOpacity onPress={() => router.back()}>
-              <Text className="text-primary font-semibold">Login</Text>
+    <View className="flex-1 bg-gray-50">
+      <LinearGradient
+        colors={['#F59E0B', '#FBBF24']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        className="absolute top-0 left-0 right-0 h-72"
+      />
+      
+      <SafeAreaView edges={['top', 'bottom']} className="flex-1">
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          className="flex-1"
+        >
+          <View className="flex-1 px-6 justify-center">
+            {/* Back Button */}
+            <TouchableOpacity
+              onPress={() => router.back()}
+              className="absolute top-8 left-6 bg-white/20 backdrop-blur-md w-12 h-12 rounded-2xl items-center justify-center"
+            >
+              <Ionicons name="arrow-back" size={24} color="white" />
             </TouchableOpacity>
+
+            {/* Header */}
+            <View className="items-center mb-8">
+              <View className="w-24 h-24 bg-white/20 backdrop-blur-md rounded-3xl items-center justify-center mb-6 shadow-2xl">
+                <Ionicons name="key" size={48} color="white" />
+              </View>
+              <Text className="text-white text-3xl font-bold mb-3">Forgot Password?</Text>
+              <Text className="text-white/90 text-base text-center px-4">
+                Enter your email and we'll send you a code to reset your password
+              </Text>
+            </View>
+
+            {/* Form Container */}
+            <View className="bg-white rounded-3xl p-6 shadow-2xl mb-6">
+              <Controller
+                control={control}
+                name="email"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <Input
+                    label="Email"
+                    placeholder="Enter your email"
+                    value={value}
+                    onChangeText={onChange}
+                    onBlur={onBlur}
+                    error={errors.email?.message}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    leftIcon={<Ionicons name="mail-outline" size={20} color="#9CA3AF" />}
+                  />
+                )}
+              />
+
+              <Button
+                title="Send Reset Code"
+                onPress={handleSubmit(onSubmit)}
+                isLoading={isLoading}
+                fullWidth
+              />
+            </View>
+
+            {/* Back to Login */}
+            <View className="flex-row justify-center items-center">
+              <Text className="text-white/90">Remember your password? </Text>
+              <TouchableOpacity onPress={() => router.back()}>
+                <Text className="text-white font-bold">Login</Text>
+              </TouchableOpacity>
+            </View>
           </View>
-        </View>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </View>
   );
 }

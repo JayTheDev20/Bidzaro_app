@@ -47,7 +47,23 @@ export default function CreateSupportTicketScreen() {
 
   const onSubmit = async (data: CreateTicketFormData) => {
     try {
-      const ticket = await createTicket(data).unwrap();
+      // Map local form shape to API CreateTicketRequest
+      const categoryMap: Record<string, import('@/types').TicketCategory> = {
+        GENERAL: 'OTHER',
+        TECHNICAL: 'TECHNICAL_ISSUE',
+        BILLING: 'PAYMENT_ISSUE',
+        ORDER: 'ORDER_ISSUE',
+        ACCOUNT: 'ACCOUNT_ISSUE',
+      };
+
+      const payload: import('@/types').CreateTicketRequest = {
+        subject: data.subject,
+        description: data.message,
+        category: categoryMap[data.category as string] || 'OTHER',
+        priority: 'MEDIUM',
+      };
+
+      const ticket = await createTicket(payload).unwrap();
       Alert.alert(
         'Success',
         'Support ticket created successfully. We will respond soon.',

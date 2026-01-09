@@ -33,7 +33,7 @@ export const paymentApi = createApi({
         method: 'POST',
         body: data,
       }),
-      invalidatesTags: ['Payment', 'Order'],
+      invalidatesTags: ['Payment'],
       transformResponse: (response: { data: VerifyPaymentResponse }) => response.data,
     }),
 
@@ -54,3 +54,6 @@ export const {
   useVerifyPaymentMutation,
   useGetTransactionsQuery,
 } = paymentApi;
+
+// Aliases for backwards compatibility
+export const useCreatePaymentMutation = useInitiatePaymentMutation;

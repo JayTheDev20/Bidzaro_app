@@ -1,13 +1,14 @@
 /**
  * Format currency value
  */
-export function formatCurrency(amount: number, currency: string = 'INR'): string {
+export function formatCurrency(amount: number | undefined, currency: string = 'INR'): string {
+  const value = amount ?? 0;
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
-  }).format(amount);
+  }).format(value);
 }
 
 /**
@@ -104,4 +105,28 @@ export function getInitials(firstName: string, lastName?: string): string {
     return `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
   }
   return firstName.substring(0, 2).toUpperCase();
+}
+
+/**
+ * Format date and time together
+ */
+export function formatDateTime(date: string | Date | undefined, includeTime: boolean = true): string {
+  if (!date) return 'N/A';
+  const dateObj = typeof date === 'string' ? new Date(date) : date;
+
+  if (includeTime) {
+    return dateObj.toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+
+  return dateObj.toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 }

@@ -73,3 +73,7 @@ export const {
   useValidateReferralCodeQuery,
   useLazyValidateReferralCodeQuery,
 } = loyaltyApi;
+
+// Aliases for backwards compatibility
+export const useGetLoyaltyPointsQuery = useGetLoyaltyBalanceQuery;
+export const useGetReferralDetailsQuery = useGetReferralStatsQuery;

@@ -102,3 +102,6 @@ export const BID_REQUEST_STATUS = {
   EXPIRED: 'EXPIRED',
   CANCELLED: 'CANCELLED',
 } as const;
+
+// Re-export API configuration
+export { API_CONFIG, API_ENDPOINTS } from './api';

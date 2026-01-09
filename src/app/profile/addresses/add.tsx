@@ -9,13 +9,14 @@ import { useAddAddressMutation } from '@/store/api/userApi';
 import { Button, Input } from '@/components/ui';
 
 const addAddressSchema = z.object({
+  type: z.enum(['HOME', 'WORK', 'OTHER']),
   label: z.string().optional(),
   addressLine1: z.string().min(1, 'Address is required'),
   addressLine2: z.string().optional(),
   city: z.string().min(1, 'City is required'),
   state: z.string().min(1, 'State is required'),
   pincode: z.string().length(6, 'Pincode must be 6 digits'),
-  isDefault: z.boolean().optional(),
+  isDefault: z.boolean(),
 });
 
 type AddAddressFormData = z.infer<typeof addAddressSchema>;
@@ -31,6 +32,7 @@ export default function AddAddressScreen() {
   } = useForm<AddAddressFormData>({
     resolver: zodResolver(addAddressSchema),
     defaultValues: {
+      type: 'HOME',
       label: '',
       addressLine1: '',
       addressLine2: '',

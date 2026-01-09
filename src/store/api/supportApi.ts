@@ -60,3 +60,7 @@ export const {
   useGetTicketByIdQuery,
   useRateTicketMutation,
 } = supportApi;
+
+// Aliases for backwards compatibility
+export const useCreateSupportTicketMutation = useCreateTicketMutation;
+export const useGetSupportTicketsQuery = useGetTicketsQuery;

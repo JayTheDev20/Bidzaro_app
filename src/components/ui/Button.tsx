@@ -10,6 +10,7 @@ interface ButtonProps extends TouchableOpacityProps {
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   fullWidth?: boolean;
+  className?: string;
 }
 
 export function Button({
@@ -21,14 +22,14 @@ export function Button({
   rightIcon,
   fullWidth = false,
   disabled,
-  className,
+  className = '',
   ...props
 }: ButtonProps) {
   const variantClasses = {
-    primary: 'bg-primary active:bg-primary-600',
-    secondary: 'bg-gray-200 active:bg-gray-300',
-    outline: 'bg-transparent border-2 border-primary active:bg-primary-50',
-    ghost: 'bg-transparent active:bg-gray-100',
+    primary: 'bg-primary',
+    secondary: 'bg-gray-200',
+    outline: 'bg-transparent border-2 border-primary',
+    ghost: 'bg-transparent',
   };
 
   const sizeClasses = {
@@ -50,17 +51,12 @@ export function Button({
     lg: 'text-lg',
   };
 
+  const buttonClasses = `rounded-lg flex-row items-center justify-center ${variantClasses[variant]} ${sizeClasses[size]} ${fullWidth ? 'w-full' : ''} ${disabled || isLoading ? 'opacity-50' : ''} ${className}`;
+  const textClasses = `font-semibold ${textVariantClasses[variant]} ${textSizeClasses[size]}`;
+
   return (
     <TouchableOpacity
-      className={`
-        ${variantClasses[variant]}
-        ${sizeClasses[size]}
-        ${fullWidth ? 'w-full' : ''}
-        rounded-lg
-        flex-row items-center justify-center
-        ${disabled || isLoading ? 'opacity-50' : ''}
-        ${className || ''}
-      `}
+      className={buttonClasses}
       disabled={disabled || isLoading}
       {...props}
     >
@@ -72,13 +68,7 @@ export function Button({
       ) : (
         <>
           {leftIcon && <View className="mr-2">{leftIcon}</View>}
-          <Text
-            className={`
-              ${textVariantClasses[variant]}
-              ${textSizeClasses[size]}
-              font-semibold
-            `}
-          >
+          <Text className={textClasses}>
             {title}
           </Text>
           {rightIcon && <View className="ml-2">{rightIcon}</View>}

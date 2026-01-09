@@ -85,3 +85,7 @@ export const {
   useDeleteAddressMutation,
   useSetDefaultAddressMutation,
 } = userApi;
+
+// Aliases for backwards compatibility
+export const useAddAddressMutation = useCreateAddressMutation;
+export const useGetUserAddressesQuery = useGetAddressesQuery;

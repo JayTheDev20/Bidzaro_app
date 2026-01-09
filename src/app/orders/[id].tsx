@@ -7,7 +7,7 @@ import {
   useCancelOrderMutation,
 } from '@/store/api/orderApi';
 import { Loading, Card, Badge, Button } from '@/components/ui';
-import { formatCurrency, formatDateTime, getOrderStatusColor } from '@/utils';
+import { formatCurrency, formatDateTime, getOrderStatusConfig, getOrderStatusVariant, getPaymentStatusConfig } from '@/utils';
 
 export default function OrderDetailsScreen() {
   const router = useRouter();
@@ -16,24 +16,22 @@ export default function OrderDetailsScreen() {
   const [cancelOrder] = useCancelOrderMutation();
 
   const handleCancelOrder = () => {
+    const confirmCancel = async () => {
+      try {
+        await cancelOrder({ id: id as string }).unwrap();
+        Alert.alert('Success', 'Order cancelled');
+        router.back();
+      } catch (error) {
+        Alert.alert('Error', 'Failed to cancel order');
+      }
+    };
+
     Alert.alert(
       'Cancel Order',
       'Are you sure you want to cancel this order?',
       [
         { text: 'No', style: 'cancel' },
-        {
-          text: 'Yes',
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await cancelOrder(id as string).unwrap();
-              Alert.alert('Success', 'Order cancelled');
-              router.back();
-            } catch (error) {
-              Alert.alert('Error', 'Failed to cancel order');
-            }
-          },
-        },
+        { text: 'Yes', style: 'destructive', onPress: confirmCancel },
       ]
     );
   };
@@ -64,8 +62,8 @@ export default function OrderDetailsScreen() {
           <View className="flex-row items-center justify-between mb-2">
             <Text className="text-2xl font-bold text-gray-900">{order.eventName}</Text>
             <Badge
-              label={order.status}
-              variant={getOrderStatusColor(order.status)}
+              label={getOrderStatusConfig(order.status).label}
+              variant={getOrderStatusVariant(order.status)}
             />
           </View>
 
@@ -190,7 +188,7 @@ export default function OrderDetailsScreen() {
           <Card variant="outlined" className="mb-4">
             <View className="p-4">
               <Text className="text-lg font-semibold text-gray-900 mb-3">
-                Items ({order.itemCount})
+                Items ({order.items.length})
               </Text>
               {order.items.map((item, index) => (
                 <View key={index} className="mb-3 pb-3 border-b border-gray-100 last:border-0">
@@ -199,11 +197,11 @@ export default function OrderDetailsScreen() {
                       {item.menuItemName}
                     </Text>
                     <Text className="text-sm font-medium text-gray-900">
-                      {formatCurrency(item.totalPrice)}
+                      {formatCurrency(item.subtotal)}
                     </Text>
                   </View>
                   <Text className="text-xs text-gray-600">
-                    {formatCurrency(item.unitPrice)} × {item.quantity}
+                    {formatCurrency(item.pricePerUnit)} × {item.quantity}
                   </Text>
                 </View>
               ))}
@@ -234,7 +232,7 @@ export default function OrderDetailsScreen() {
                     {formatCurrency(order.taxes)}
                   </Text>
                 </View>
-                {order.discount > 0 && (
+                {(order.discount ?? 0) > 0 && (
                   <View className="flex-row justify-between">
                     <Text className="text-sm text-green-600">Discount</Text>
                     <Text className="text-sm text-green-600">
@@ -252,10 +250,10 @@ export default function OrderDetailsScreen() {
                 </View>
               </View>
 
-              {order.paymentMethod && (
+              {order.paymentStatus && (
                 <View className="mt-3 pt-3 border-t border-gray-200">
-                  <Text className="text-xs text-gray-500 mb-1">Payment Method</Text>
-                  <Text className="text-sm text-gray-900">{order.paymentMethod}</Text>
+                  <Text className="text-xs text-gray-500 mb-1">Payment Status</Text>
+                  <Text className="text-sm text-gray-900">{getPaymentStatusConfig(order.paymentStatus).label}</Text>
                 </View>
               )}
             </View>

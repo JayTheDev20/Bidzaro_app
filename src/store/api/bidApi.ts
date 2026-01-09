@@ -57,6 +57,25 @@ export const bidApi = createApi({
       invalidatesTags: ['Bid'],
       transformResponse: (response: { data: BidRequest }) => response.data,
     }),
+
+    // Cancel bid request
+    cancelBidRequest: builder.mutation<void, string>({
+      query: (id) => ({
+        url: API_ENDPOINTS.BIDS.REQUEST_BY_ID(id),
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Bid'],
+    }),
+
+    // Accept proposal (alias for acceptBid)
+    acceptProposal: builder.mutation<BidRequest, string>({
+      query: (bidId) => ({
+        url: API_ENDPOINTS.BIDS.ACCEPT_BID(bidId),
+        method: 'POST',
+      }),
+      invalidatesTags: ['Bid'],
+      transformResponse: (response: { data: BidRequest }) => response.data,
+    }),
   }),
 });
 
@@ -66,4 +85,6 @@ export const {
   useGetBidRequestByIdQuery,
   useGetBidsForRequestQuery,
   useAcceptBidMutation,
+  useCancelBidRequestMutation,
+  useAcceptProposalMutation,
 } = bidApi;
